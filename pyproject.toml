@@ -1,0 +1,16 @@
+[project]
+name = "fatsapi-restorant"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Oleksandr200", email = "alexselin@live.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.168.0",
+    "joblib>=1.6.0",
+    "pandas>=3.1.2",
+    "scikit-learn>=1.10.0",
+    "uvicorn>=0.57.0",
+]
