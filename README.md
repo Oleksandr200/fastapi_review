@@ -1,21 +1,18 @@
 # Sentiment Analysis API
 
 A small FastAPI service that classifies product reviews as **Positive** or
-**Negative**. The application uses a scikit-learn `LogisticRegression` model
-trained from simple keyword-based features.
+**Negative**. The application uses a scikit-learn pipeline with a TF-IDF
+vectorizer and a `LogisticRegression` classifier.
 
 ## How it works
 
-The model does not process the full meaning of a sentence. For each review it
-calculates three numeric features:
+The model uses the complete review text. `TfidfVectorizer` converts the words
+and word pairs in the review into numeric TF-IDF features, and logistic
+regression uses those features to predict the sentiment.
 
-- `num_words`: the number of words in the review;
-- `num_positive_words`: the number of positive keywords found;
-- `num_complaints`: the number of negative keywords found.
-
-`model.py` trains the model from the built-in sample data and saves it to
+`model.py` trains the pipeline from the built-in sample data and saves it to
 `sentiment_model.joblib`. `main.py` loads that file when the FastAPI application
-starts and uses it for predictions.
+starts and passes each complete review to the pipeline.
 
 ## Project structure
 
@@ -123,5 +120,6 @@ language model.
 
 - The model file must exist in the project root before the API starts.
 - The API loads the model once during application startup.
-- The prediction code performs case-insensitive keyword matching, but keyword
-  matching is based on substrings rather than exact word boundaries.
+- The current training dataset contains only ten reviews, so the model should
+  be treated as a learning example rather than production-quality sentiment
+  analysis.
